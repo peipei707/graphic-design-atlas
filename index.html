@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:,">
+  <meta name="description" content="国际平面审美与海报大师学习馆：Ashley Wood / 3A 风格源流 × 全球 23 位平面与绘画大师图典 × 京野双鼠 MINA 实战对照（173 件精选作品）。">
+  <meta property="og:title" content="国际平面审美与海报大师学习馆 · ASHLEY 风格源流 × MINA 对照">
+  <meta property="og:description" content="25 位创作者档案 / 173 件精选作品：展厅画廊、Ashley Wood 血统图谱、双图同屏对比台与构图网格/黑白明度拆解器。">
+  <title>国际平面审美与海报大师学习馆 · ASHLEY 风格源流 × MINA 对照</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand" id="brand-home" title="回到全部馆藏">
+      <span class="brand-code">ARCHIVE 95</span>
+      <div class="brand-titles">
+        <strong>国际平面审美与海报大师学习馆</strong>
+        <span>ASHLEY WOOD / 3A ROOTS &times; 23 MASTERS &times; MINA STUDY</span>
+      </div>
+    </div>
+
+    <nav class="main-tabs" role="tablist" aria-label="学习馆视图切换">
+      <button class="tab-btn active" data-view="gallery" role="tab">展厅画廊 <em id="tab-count-works">0</em></button>
+      <button class="tab-btn" data-view="lineage" role="tab">Ashley 血统图谱</button>
+      <button class="tab-btn" data-view="compare" role="tab">双图对比台</button>
+      <button class="tab-btn" data-view="notes" role="tab">学习笔记 <em id="tab-count-saved">0</em></button>
+    </nav>
+
+    <div class="top-actions">
+      <button class="pill-btn" id="theme-toggle" title="切换白纸展厅 / 暗房模式 (T)">◐ <span>暗房模式</span></button>
+    </div>
+  </header>
+
+  <!-- VIEW 1: GALLERY -->
+  <section id="view-gallery" class="view active">
+    <aside class="rail" id="rail">
+      <div class="rail-block">
+        <div class="rail-label">学术流派 / WINGS</div>
+        <div id="wing-list" class="wing-list"></div>
+      </div>
+      <div class="rail-block">
+        <div class="rail-label">大师与对照集 / CREATORS (25)</div>
+        <div id="creator-pills" class="creator-pills"></div>
+      </div>
+      <div class="rail-block">
+        <div class="rail-label">审美技法标签 / TECHNIQUES</div>
+        <div id="tag-pills" class="tag-pills"></div>
+      </div>
+    </aside>
+
+    <main class="stage">
+      <div class="gallery-controls">
+        <div class="search-wrap">
+          <span class="mono-k">/</span>
+          <input id="search-input" type="search" placeholder="搜索大师名、作品名、风格词（如：PARCO、Giselle、竖排、留白）…" autocomplete="off">
+        </div>
+        <select id="orient-select" class="ctrl-select" aria-label="画幅方向">
+          <option value="all">全部画幅</option>
+          <option value="portrait">竖幅海报</option>
+          <option value="landscape">横幅构图</option>
+          <option value="square">方形画册</option>
+        </select>
+        <div class="slider-wrap" title="卡片列宽">
+          <span>小图</span>
+          <input id="size-slider" type="range" min="210" max="420" step="10" value="280">
+          <span>大图</span>
+        </div>
+        <button class="ctrl-btn" id="btn-fav-only" title="只看已收藏">♡ 收藏夹</button>
+        <button class="ctrl-btn" id="btn-shuffle" title="随机重排当前图集">⤨ 随机</button>
+        <button class="ctrl-btn subtle" id="btn-reset" hidden>重置筛选 ×</button>
+      </div>
+
+      <div id="active-status" class="active-status"></div>
+
+      <!-- Creator Dossier (auto-shown when filtering a specific creator) -->
+      <article id="dossier-card" class="dossier-card" hidden></article>
+
+      <!-- Masonry Wall -->
+      <div id="masonry-grid" class="masonry-grid"></div>
+
+      <div id="empty-gallery" class="empty-box" hidden>
+        <p>没有匹配当前条件的馆藏作品。</p>
+        <button class="ctrl-btn" id="btn-empty-reset">查看全部作品</button>
+      </div>
+    </main>
+  </section>
+
+  <!-- VIEW 2: LINEAGE -->
+  <section id="view-lineage" class="view">
+    <div class="view-head">
+      <div>
+        <div class="eyebrow">AESTHETIC GENEALOGY · 风格谱系图解</div>
+        <h1>Ashley Wood（3A）美学来源 &rarr; 京野双鼠 MINA 实战演化</h1>
+        <p>左侧四大国际流派为直接造型与排版源头；悬停节点高亮血统连线，点击任意大师卡片可直接进入其专题展厅与完整作品。</p>
+      </div>
+    </div>
+    <div class="lineage-board" id="lineage-board">
+      <svg id="lineage-svg" class="lineage-svg" aria-hidden="true"></svg>
+      <div class="lineage-col streams-col" id="lineage-streams"></div>
+      <div class="lineage-col hub-col" id="lineage-hub"></div>
+      <div class="lineage-col out-col" id="lineage-out"></div>
+    </div>
+  </section>
+
+  <!-- VIEW 3: COMPARATOR -->
+  <section id="view-compare" class="view">
+    <div class="view-head compact">
+      <div>
+        <div class="eyebrow">SIDE-BY-SIDE ANALYZER · 同屏构图拆解</div>
+        <h1>双图审美对比台</h1>
+      </div>
+      <div class="comp-tools">
+        <div class="seg-group" id="comp-grid-group" title="构图网格">
+          <button class="seg active" data-grid="none">无网格</button>
+          <button class="seg" data-grid="thirds">三分线</button>
+          <button class="seg" data-grid="swiss">12栏</button>
+          <button class="seg" data-grid="diag">对角线</button>
+        </div>
+        <button class="ctrl-btn" id="comp-gray-btn">◐ 黑白明度</button>
+        <button class="ctrl-btn" id="comp-swap-btn">⇄ 左右互换</button>
+      </div>
+    </div>
+
+    <div class="preset-bar" id="preset-bar"></div>
+    <p class="preset-desc" id="preset-desc"></p>
+
+    <div class="compare-grid">
+      <div class="comp-slot" id="comp-slot-a"></div>
+      <div class="comp-slot" id="comp-slot-b"></div>
+    </div>
+  </section>
+
+  <!-- VIEW 4: STUDY DESK / NOTES -->
+  <section id="view-notes" class="view">
+    <div class="view-head compact">
+      <div>
+        <div class="eyebrow">PERSONAL STUDY DESK · 私人审美笔记与收藏</div>
+        <h1>收藏图档与观察笔记</h1>
+        <p>所有收藏（♡）与每张海报下的拆解笔记自动保存在本地浏览器；支持随时导出 JSON 备份或迁移。</p>
+      </div>
+      <div class="comp-tools">
+        <button class="ctrl-btn" id="btn-export-notes">导出笔记与收藏 JSON ↗</button>
+        <button class="ctrl-btn" id="btn-import-notes">导入备份 JSON</button>
+        <input type="file" id="import-notes-file" accept=".json,application/json" hidden>
+      </div>
+    </div>
+    <div id="notes-summary" class="notes-summary"></div>
+    <div id="notes-grid" class="masonry-grid"></div>
+  </section>
+
+  <!-- FULLSCREEN ANALYZER LIGHTBOX -->
+  <dialog id="lightbox" class="lightbox" aria-label="构图拆解查看器">
+    <div class="lb-shell">
+      <div class="lb-stage-wrap" id="lb-stage-wrap">
+        <div class="lb-topbar">
+          <span class="mono-k" id="lb-pos">1 / 173</span>
+          <div class="lb-quick-tools">
+            <div class="seg-group" id="lb-grid-group">
+              <button class="seg active" data-grid="none">无网格</button>
+              <button class="seg" data-grid="thirds">三分线</button>
+              <button class="seg" data-grid="swiss">12栏</button>
+              <button class="seg" data-grid="diag">对角线</button>
+            </div>
+            <button class="ctrl-btn dark" id="lb-gray-btn">◐ 黑白明度 (B)</button>
+            <button class="ctrl-btn dark" id="lb-fav-btn">♡ 收藏 (F)</button>
+            <button class="lb-close" id="lb-close" title="关闭 (Esc)">&times;</button>
+          </div>
+        </div>
+        <div class="lb-canvas">
+          <button class="lb-nav prev" id="lb-prev" title="上一张 (←)">&lsaquo;</button>
+          <div class="analyzer-frame" id="lb-frame">
+            <img id="lb-img" alt="">
+            <svg id="lb-svg" class="grid-svg" viewBox="0 0 120 120" preserveAspectRatio="none"></svg>
+          </div>
+          <button class="lb-nav next" id="lb-next" title="下一张 (→)">&rsaquo;</button>
+        </div>
+      </div>
+
+      <aside class="lb-inspector">
+        <div class="ins-section">
+          <div class="eyebrow" id="lb-creator-badge"></div>
+          <h2 id="lb-title"></h2>
+          <p class="mono-meta" id="lb-dims"></p>
+        </div>
+
+        <div class="ins-section">
+          <div class="ins-label">画面 5 主色提取（点击复制 HEX）</div>
+          <div class="palette-row" id="lb-palette"></div>
+        </div>
+
+        <div class="ins-section">
+          <div class="ins-label">大师核心技法与参考要点</div>
+          <ul class="trick-list" id="lb-tricks"></ul>
+          <p class="ins-callout" id="lb-mina-tip"></p>
+        </div>
+
+        <div class="ins-section">
+          <div class="ins-label">加入双图对比台</div>
+          <div class="dual-actions">
+            <button class="ctrl-btn full" id="lb-set-a">设为对比左图 [A]</button>
+            <button class="ctrl-btn full" id="lb-set-b">设为对比右图 [B]</button>
+          </div>
+          <button class="ctrl-btn full subtle" id="lb-filter-creator" style="margin-top:8px;">在画廊查看该创作者全部作品 &rarr;</button>
+        </div>
+
+        <div class="ins-section grow">
+          <div class="ins-label">个人构图/排版学习笔记（自动保存）</div>
+          <textarea id="lb-note-input" placeholder="记录这张海报吸引你的点：例如留白比例、字号落差、红黑位置或裁切节奏…"></textarea>
+        </div>
+
+        <div class="ins-foot">
+          <a id="lb-source-link" target="_blank" rel="noopener noreferrer">查看原始出处 &nearr;</a>
+          <a id="lb-open-img" target="_blank">新窗口看原图 &nearr;</a>
+        </div>
+      </aside>
+    </div>
+  </dialog>
+
+  <!-- SLOT PICKER MODAL FOR COMPARATOR -->
+  <dialog id="picker-modal" class="picker-modal" aria-label="选择对比作品">
+    <div class="picker-shell">
+      <div class="picker-head">
+        <h3 id="picker-title">选择作品替换对比槽</h3>
+        <input id="picker-search" type="search" placeholder="筛选创作者或标题…">
+        <button class="lb-close" id="picker-close">&times;</button>
+      </div>
+      <div class="picker-grid" id="picker-grid"></div>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
