@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
   <link rel="icon" href="data:,">
-  <meta name="description" content="国际平面审美与海报大师学习馆：Ashley Wood / 3A 风格源流 × 全球 23 位平面与绘画大师图典 × 京野双鼠 MINA 实战对照（173 件精选作品）。">
-  <meta property="og:title" content="国际平面审美与海报大师学习馆 · ASHLEY 风格源流 × MINA 对照">
-  <meta property="og:description" content="25 位创作者档案 / 173 件精选作品：展厅画廊、Ashley Wood 血统图谱、双图同屏对比台与构图网格/黑白明度拆解器。">
-  <title>国际平面审美与海报大师学习馆 · ASHLEY 风格源流 × MINA 对照</title>
+  <meta name="description" content="国际平面审美与海报大师学习馆 v2.0：1910–2026 艺术史年表、31 位创作者 286 件经典海报/黑胶唱片封套/杂志与 2026 当代新风潮，支持构图网格、黑白明度检验与双图对比。">
+  <meta property="og:title" content="国际平面审美与海报大师学习馆 · 1910–2026 艺术史 × 黑胶 × 2026 前卫风格">
+  <meta property="og:description" content="31 位创作者档案 / 286 件精选海报与经典黑胶唱片封套：展厅画廊、1910–2026 艺术史年表、Ashley 血统图谱、双图对比台与构图网格拆解器。">
+  <title>国际平面审美与海报大师学习馆 · 1910–2026 艺术史 × 黑胶 × MINA 对照</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -17,12 +17,13 @@
       <span class="brand-code">ARCHIVE 95</span>
       <div class="brand-titles">
         <strong>国际平面审美与海报大师学习馆</strong>
-        <span>ASHLEY WOOD / 3A ROOTS &times; 23 MASTERS &times; MINA STUDY</span>
+        <span>1910–2026 ART HISTORY &times; VINYL SLEEVES &times; ASHLEY / 3A &times; MINA</span>
       </div>
     </div>
 
     <nav class="main-tabs" role="tablist" aria-label="学习馆视图切换">
       <button class="tab-btn active" data-view="gallery" role="tab">展厅画廊 <em id="tab-count-works">0</em></button>
+      <button class="tab-btn" data-view="timeline" role="tab">艺术史年表 <em>1910–2026</em></button>
       <button class="tab-btn" data-view="lineage" role="tab">Ashley 血统图谱</button>
       <button class="tab-btn" data-view="compare" role="tab">双图对比台</button>
       <button class="tab-btn" data-view="notes" role="tab">学习笔记 <em id="tab-count-saved">0</em></button>
@@ -41,7 +42,11 @@
         <div id="wing-list" class="wing-list"></div>
       </div>
       <div class="rail-block">
-        <div class="rail-label">大师与对照集 / CREATORS (25)</div>
+        <div class="rail-label">艺术史年代 / ERAS</div>
+        <div id="era-pills" class="tag-pills"></div>
+      </div>
+      <div class="rail-block">
+        <div class="rail-label">大师与对照集 / CREATORS (31)</div>
         <div id="creator-pills" class="creator-pills"></div>
       </div>
       <div class="rail-block">
@@ -54,18 +59,26 @@
       <div class="gallery-controls">
         <div class="search-wrap">
           <span class="mono-k">/</span>
-          <input id="search-input" type="search" placeholder="搜索大师名、作品名、风格词（如：PARCO、Giselle、竖排、留白）…" autocomplete="off">
+          <input id="search-input" type="search" placeholder="搜索大师名、唱片名、年份（如：1980、黑胶、MUJI、2025、Borsche）…" autocomplete="off">
         </div>
+        <select id="medium-select" class="ctrl-select" aria-label="作品媒介">
+          <option value="all">全部媒介</option>
+        </select>
         <select id="orient-select" class="ctrl-select" aria-label="画幅方向">
           <option value="all">全部画幅</option>
           <option value="portrait">竖幅海报</option>
           <option value="landscape">横幅构图</option>
-          <option value="square">方形画册</option>
+          <option value="square">方形唱片/画册</option>
+        </select>
+        <select id="sort-select" class="ctrl-select" aria-label="排列顺序">
+          <option value="default">策展默认排序</option>
+          <option value="year_asc">年份由早到晚 ↑</option>
+          <option value="year_desc">年份由近到远 ↓</option>
         </select>
         <div class="slider-wrap" title="卡片列宽">
-          <span>小图</span>
+          <span>小</span>
           <input id="size-slider" type="range" min="210" max="420" step="10" value="280">
-          <span>大图</span>
+          <span>大</span>
         </div>
         <button class="ctrl-btn" id="btn-fav-only" title="只看已收藏">♡ 收藏夹</button>
         <button class="ctrl-btn" id="btn-shuffle" title="随机重排当前图集">⤨ 随机</button>
@@ -74,7 +87,7 @@
 
       <div id="active-status" class="active-status"></div>
 
-      <!-- Creator Dossier (auto-shown when filtering a specific creator) -->
+      <!-- Creator Dossier -->
       <article id="dossier-card" class="dossier-card" hidden></article>
 
       <!-- Masonry Wall -->
@@ -87,13 +100,26 @@
     </main>
   </section>
 
-  <!-- VIEW 2: LINEAGE -->
+  <!-- VIEW 2: ART HISTORY TIMELINE (1910-2026) -->
+  <section id="view-timeline" class="view">
+    <div class="view-head compact">
+      <div>
+        <div class="eyebrow">CHRONOLOGICAL ART HISTORY · 百年平面、唱片与人物视觉演进史（1910–2026）</div>
+        <h1>从维也纳分离派到 2026 反 AI 手工潮：按年代梳理所有大师与流派</h1>
+        <p>按年份纵向展开 7 大艺术史章节，包含印刷介质变迁、黑胶唱片黄金时代、3A 人偶体系，以及 2025–2026 年最新当代平面趋势解析。</p>
+      </div>
+    </div>
+    <div class="timeline-ribbon" id="timeline-ribbon"></div>
+    <div class="timeline-chapters" id="timeline-chapters"></div>
+  </section>
+
+  <!-- VIEW 3: LINEAGE -->
   <section id="view-lineage" class="view">
     <div class="view-head">
       <div>
         <div class="eyebrow">AESTHETIC GENEALOGY · 风格谱系图解</div>
-        <h1>Ashley Wood（3A）美学来源 &rarr; 京野双鼠 MINA 实战演化</h1>
-        <p>左侧四大国际流派为直接造型与排版源头；悬停节点高亮血统连线，点击任意大师卡片可直接进入其专题展厅与完整作品。</p>
+        <h1>国际四大经典流派 &rarr; Ashley Wood（3A）&rarr; MINA 实战 &amp; 2026 当代演化</h1>
+        <p>左栏 4 大经典流派汇入中央 Ashley Wood / 3A 枢纽，再向右分支出京野双鼠 MINA 实战案例与 2020–2026 当代前卫创作者；点击任一卡片直达大师展厅。</p>
       </div>
     </div>
     <div class="lineage-board" id="lineage-board">
@@ -104,7 +130,7 @@
     </div>
   </section>
 
-  <!-- VIEW 3: COMPARATOR -->
+  <!-- VIEW 4: COMPARATOR -->
   <section id="view-compare" class="view">
     <div class="view-head compact">
       <div>
@@ -132,13 +158,13 @@
     </div>
   </section>
 
-  <!-- VIEW 4: STUDY DESK / NOTES -->
+  <!-- VIEW 5: STUDY DESK / NOTES -->
   <section id="view-notes" class="view">
     <div class="view-head compact">
       <div>
         <div class="eyebrow">PERSONAL STUDY DESK · 私人审美笔记与收藏</div>
         <h1>收藏图档与观察笔记</h1>
-        <p>所有收藏（♡）与每张海报下的拆解笔记自动保存在本地浏览器；支持随时导出 JSON 备份或迁移。</p>
+        <p>所有收藏（♡）与每张海报/唱片下的拆解笔记自动保存在本地浏览器；支持随时导出 JSON 备份或迁移。</p>
       </div>
       <div class="comp-tools">
         <button class="ctrl-btn" id="btn-export-notes">导出笔记与收藏 JSON ↗</button>
@@ -155,7 +181,7 @@
     <div class="lb-shell">
       <div class="lb-stage-wrap" id="lb-stage-wrap">
         <div class="lb-topbar">
-          <span class="mono-k" id="lb-pos">1 / 173</span>
+          <span class="mono-k" id="lb-pos">1 / 286</span>
           <div class="lb-quick-tools">
             <div class="seg-group" id="lb-grid-group">
               <button class="seg active" data-grid="none">无网格</button>
@@ -207,7 +233,7 @@
 
         <div class="ins-section grow">
           <div class="ins-label">个人构图/排版学习笔记（自动保存）</div>
-          <textarea id="lb-note-input" placeholder="记录这张海报吸引你的点：例如留白比例、字号落差、红黑位置或裁切节奏…"></textarea>
+          <textarea id="lb-note-input" placeholder="记录这张海报或黑胶封套吸引你的点：例如留白比例、字号落差、红黑位置或印刷肌理…"></textarea>
         </div>
 
         <div class="ins-foot">
@@ -223,7 +249,7 @@
     <div class="picker-shell">
       <div class="picker-head">
         <h3 id="picker-title">选择作品替换对比槽</h3>
-        <input id="picker-search" type="search" placeholder="筛选创作者或标题…">
+        <input id="picker-search" type="search" placeholder="筛选创作者、年份、唱片或标题…">
         <button class="lb-close" id="picker-close">&times;</button>
       </div>
       <div class="picker-grid" id="picker-grid"></div>

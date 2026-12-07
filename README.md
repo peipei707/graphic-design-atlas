@@ -1,11 +1,11 @@
-# 国际平面审美与海报大师学习馆 · Graphic Design & Poster Masters Archive
+# 国际平面审美与海报大师学习馆 v2.0
 
-**在线浏览地址（GitHub Pages）**：https://peipei707.github.io/graphic-design-atlas/
+**在线分享浏览（GitHub Pages）**：https://peipei707.github.io/graphic-design-atlas/
 
-收录 **25 位创作者档案 / 173 件精选高清作品**，系统梳理 **Ashley Wood（ThreeA）** 海报与绘画风格背后的四大国际美学源头（绘画表现主义与机甲、欧美先锋杂志巨字、日本单人棚拍海报黄金时代、瑞士网格与后朋克工业），并对照 **京野双鼠 MINA** 实战海报版式。
+收录 **31 位创作者档案 / 286 件人工目检精选高清图档**（经典海报、摇滚/爵士/电子黑胶唱片封套、独立杂志版式、表现主义绘画与 3A/MINA 人偶作品），完整梳理 **1910–2026 年**平面美学脉络。
 
-## 功能亮点
-- **展厅画廊**：6 大流派 + 25 位创作者精讲档案 + 9 项平面技法标签 + 原比例无裁切瀑布流
-- **Ashley 血统图谱**：四大上游流派如何汇入 ThreeA 与 MINA 实战案例的交互式谱系连线图
-- **双图对比台**：自带 6 组策展对照预设，支持任意换图、三分线 / 12 栏网格 / 对角线叠层与黑白明度对比
-- **大图构图拆解器**：逐图提供构图网格（`G`）、黑白明度检验（`B`）、5 色主调色板一键复制与本地笔记（`F` 收藏）
+## v2.0 升级亮点
+- **黑胶唱片封套大规模扩充**：收录 Joy Division《Closer》、New Order《Power, Corruption & Lies》、YMO《Naughty Boys》、Miles Davis《Agharta》《Tutu》、Rolling Stones《Bridges to Babylon》、Björk《Vespertine》、Aphex Twin《Windowlicker》、Cabaret Voltaire、Nine Inch Nails、Cocteau Twins《Heaven or Las Vegas》、RZA《Bobby Digital》、Paula Scher《Boston》等传世唱片。
+- **2020–2026 当代前沿 6 大名家**：新增 David Rudnick、Bráulio Amado、Studio Dumbar（DEMO）、GUCCIMAZE、Hassan Rahim、Mirko Borsche（巴伐利亚国家歌剧院）。
+- **「1910–2026 艺术史年表」互动专馆**：按 7 个年代分章梳理印刷媒体演变、代表大师与横向时间轴，附 **2025–2026 五大新风潮专题**（反 AI 实体触感潮、新瑞士结构主义、代码粗野档案、酸性液态金属字、动态连屏展牌）。
+- **年代 / 媒介 / 排序筛选**：支持按「海报 / 唱片封套 / 杂志 / 绘画 / 人偶」分类及年份先后顺序浏览。
